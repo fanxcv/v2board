@@ -1,0 +1,725 @@
+{
+  "nodes": [
+    {
+      "type": "vmess",
+      "old_id": 31,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 32,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 33,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 34,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 35,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 36,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 37,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 38,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 39,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 40,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 41,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 42,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 43,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 44,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 45,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 46,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 47,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 48,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 49,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 50,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 1,
+      "new_id": 1,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 2,
+      "new_id": 2,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 3,
+      "new_id": 3,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 4,
+      "new_id": 4,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 5,
+      "new_id": 5,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 6,
+      "new_id": 6,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 7,
+      "new_id": 7,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 8,
+      "new_id": 8,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 9,
+      "new_id": 9,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 10,
+      "new_id": 10,
+      "overrides": {
+        "tls_settings": {
+          "allowInsecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 1,
+      "new_id": 1,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 2,
+      "new_id": 2,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 3,
+      "new_id": 3,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 4,
+      "new_id": 4,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 5,
+      "new_id": 5,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 6,
+      "new_id": 6,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 7,
+      "new_id": 7,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 8,
+      "new_id": 8,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 9,
+      "new_id": 9,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 10,
+      "new_id": 10,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 31,
+      "new_id": 31,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        },
+        "host": "www.foxnio.com,singapore.com,www.gov.se,ip.sb,cloudflare.182682.xyz,8.31.160.26,45.131.4.1,104.16.11.1,129.6.29.0,165.215.250.0,217.163.76.0,199.107.164.0,64.26.213.0,148.106.149.0,74.119.99.0,170.153.144.0,199.34.228.0,199.34.229.0,212.183.88.0,74.80.226.0,209.94.90.0,195.137.226.0,194.76.18.0,74.122.168.0,192.206.179.0,2.58.104.0,2.58.107.0"
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 32,
+      "new_id": 32,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 33,
+      "new_id": 33,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 34,
+      "new_id": 34,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 35,
+      "new_id": 35,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 36,
+      "new_id": 36,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 37,
+      "new_id": 37,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 38,
+      "new_id": 38,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 39,
+      "new_id": 39,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 40,
+      "new_id": 40,
+      "overrides": {
+        "tls_settings": {
+          "allow_insecure": 1,
+          "fingerprint": "edge",
+          "ech": "cloudflare"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 41,
+      "new_from": 11,
+      "overrides": {
+        "name": "JP - HTTP - CF",
+        "host": "8.31.160.26,45.131.4.1,104.16.11.1,129.6.29.0,165.215.250.0,199.68.156.0,147.189.51.0,147.189.52.0,147.189.53.0,217.163.76.0,199.107.164.0,69.84.182.0,198.62.62.0,64.26.212.0,64.26.213.0,148.106.149.0,74.119.99.0,170.153.144.0,199.34.228.0,199.34.229.0,199.34.230.0,212.183.88.0,209.102.207.0,208.103.161.0,74.80.226.0,209.94.90.0,195.137.226.0,194.76.18.0,74.122.168.0,192.206.179.0,2.58.104.0,2.58.107.0,192.0.54.0",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 11,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 41,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "jp.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 42,
+      "new_from": 11,
+      "overrides": {
+        "name": "JP1 - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 12,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 42,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "jp1.v.742906.xyz"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 43,
+      "new_from": 11,
+      "overrides": {
+        "name": "JP2 - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 13,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 43,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "jp2.v.742906.xyz"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 44,
+      "new_from": 11,
+      "overrides": {
+        "name": "SG - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 14,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 44,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "sg.v.742906.xyz"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 45,
+      "new_from": 11,
+      "overrides": {
+        "name": "KR1 - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 15,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 45,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "kr1.v.742906.xyz"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 46,
+      "new_from": 11,
+      "overrides": {
+        "name": "KR2 - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 16,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 46,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "kr2.v.742906.xyz"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 47,
+      "new_from": 11,
+      "overrides": {
+        "name": "HK - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 17,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 47,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "hk.v.742906.xyz"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 48,
+      "new_from": 11,
+      "overrides": {
+        "name": "TY - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 18,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 48,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "ty.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 49,
+      "new_from": 11,
+      "overrides": {
+        "name": "TY1 - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 19,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 49,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "ty1.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": null,
+      "new_id": 50,
+      "new_from": 11,
+      "overrides": {
+        "name": "TY2 - HTTP - CF",
+        "host": "=41",
+        "port": "80",
+        "tls": 0,
+        "parent_id": 20,
+        "group_id": [
+          2
+        ],
+        "show": 1,
+        "sort": 50,
+        "tls_settings": {
+          "server_name": null,
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "headers": {
+            "Host": "ty2.v.fan-x.eu.org"
+          }
+        }
+      }
+    }
+  ]
+}

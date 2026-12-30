@@ -190,6 +190,8 @@ class ClashMeta
                     $array['skip-cert-verify'] = ($tlsSettings['allowInsecure'] ? true : false);
                 if (isset($tlsSettings['serverName']) && !empty($tlsSettings['serverName']))
                     $array['servername'] = $tlsSettings['serverName'];
+                if (!empty($tlsSettings['fingerprint']))
+                    $array['client-fingerprint'] = $tlsSettings['fingerprint'];
                 if (!empty($tlsSettings['ech'])) {
                     if ($tlsSettings['ech'] === 'cloudflare') {
                         $array['ech-opts'] = [

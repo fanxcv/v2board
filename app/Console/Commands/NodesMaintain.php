@@ -39,7 +39,7 @@ class NodesMaintain extends Command
     ];
     const TLS_FIELDS = [
         'serverName', 'server_name', 'allowInsecure', 'allow_insecure', 'fingerprint',
-        'security', 'alpn', 'disableSystemRoot', 'minVersion', 'maxVersion',
+        'security', 'alpn', 'disableSystemRoot', 'minVersion', 'maxVersion', 'ech',
     ];
     const NETWORK_FIELDS = [
         'path', 'headers', 'max-early-data', 'early-data-header-name',
