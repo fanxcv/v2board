@@ -40,7 +40,6 @@ return [
     */
 
     'debug' => env('APP_DEBUG', false),
-    'subscribe_ws_http' => env('SUBSCRIBE_WS_HTTP', false),
 
     /*
     |--------------------------------------------------------------------------

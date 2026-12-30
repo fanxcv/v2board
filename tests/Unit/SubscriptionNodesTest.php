@@ -4,17 +4,12 @@ namespace Tests\Unit;
 
 use App\Http\Controllers\V1\Client\ClientController;
 use App\Services\ServerService;
-use Illuminate\Container\Container;
-use Illuminate\Config\Repository;
 use PHPUnit\Framework\TestCase;
 
 class SubscriptionNodesTest extends TestCase
 {
-    public function testAliasesRemainProtocolScopedAndHttpKeepsTheSameNode()
+    public function testAliasesRemainProtocolScoped()
     {
-        $container = new Container();
-        $container->instance('config', new Repository(['app' => ['subscribe_ws_http' => true]]));
-        Container::setInstance($container);
         $base = ['port' => 443, 'tls' => 1, 'network' => 'ws'];
         $servers = [
             array_merge($base, ['type' => 'vmess', 'id' => 1, 'name' => 'VM', 'host' => 'vm.example']),
@@ -30,9 +25,7 @@ class SubscriptionNodesTest extends TestCase
         }));
         $this->assertSame([
             ['vmess', 2, 'vm.example', 443, 1],
-            ['vmess', 2, 'vm.example', 80, 0],
             ['vless', 2, '2001:db8::1', 443, 1],
-            ['vless', 2, '2001:db8::1', 80, 0],
         ], array_map(function ($node) {
             return [$node['type'], $node['id'], $node['host'], $node['port'], $node['tls']];
         }, $aliases));

@@ -123,17 +123,6 @@ class ClientController extends Controller
                 }
                 if (count($hosts) > 1) $copy['name'] .= ' - ' . $host;
                 $expanded[] = $copy;
-                if (config('app.subscribe_ws_http', false)
-                    && ($copy['network'] ?? '') === 'ws'
-                    && (int) ($copy['tls'] ?? 0) === 1
-                    && (int) $copy['port'] === 443) {
-                    $http = $copy;
-                    $http['name'] .= ' - HTTP';
-                    $http['port'] = 80;
-                    $http['tls'] = 0;
-                    $http['flow'] = '';
-                    $expanded[] = $http;
-                }
             }
         }
         return $expanded;
