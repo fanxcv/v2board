@@ -10,9 +10,12 @@ use Illuminate\Support\Facades\Schema;
 
 class NodesMaintain extends Command
 {
+    use \App\Console\Commands\Concerns\NormalizesNodePlan;
+
     protected $signature = 'v2board:nodes-maintain
         {action=plan : plan(dry-run)|apply|snapshot|restore|schema}
         {--plan= : 受控 JSON plan 文件路径}
+        {--sql-audit : 仅导出参数化 SQL，不导出绑定值}
         {--backup-confirmed : apply / restore 必须显式确认已有加密备份}';
 
     protected $description = 'VMess/VLESS 节点 ID 受控迁移：默认 dry-run，事务快照重写，可管道快照/恢复';
@@ -43,9 +46,16 @@ class NodesMaintain extends Command
         'serviceName', 'security', 'header_type', 'host', 'mode',
     ];
 
+    private $sqlAudit = [];
+
     public function handle()
     {
         $action = (string) $this->argument('action');
+        if ($this->option('sql-audit')) {
+            DB::listen(function ($query) {
+                $this->sqlAudit[] = $query->sql . ';';
+            });
+        }
         try {
             if ($action === 'schema') {
                 $this->line(json_encode($this->schemaDiagnostic(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
@@ -64,8 +74,25 @@ class NodesMaintain extends Command
             return 1;
         } catch (\Throwable $e) {
             // 错误信息只包含表/列/节点 id 等非敏感定位信息。
-            $this->error($e->getMessage());
+            $this->error($this->safeErrorMessage($e));
             return 1;
+        }
+    }
+
+    private function safeErrorMessage(\Throwable $exception)
+    {
+        if ($exception instanceof \Illuminate\Database\QueryException) {
+            return '数据库操作失败（SQLSTATE ' . $exception->getCode() . '），SQL 与绑定参数已隐去';
+        }
+        return $exception->getMessage();
+    }
+
+    private function resetNodeSequences()
+    {
+        if (!in_array(DB::connection()->getDriverName(), ['mysql', 'mariadb'], true)) return;
+        foreach (self::SERVER_TABLES as $table) {
+            $next = (int) DB::table($table)->max('id') + 1;
+            DB::statement('ALTER TABLE `' . $table . '` AUTO_INCREMENT = ' . $next);
         }
     }
 
@@ -140,6 +167,7 @@ class NodesMaintain extends Command
             return 0;
         }
 
+        $this->resetNodeSequences();
         // 事务提交后再精确失效受影响节点的既有 CacheKey，不做全站清空。
         $cleared = [];
         foreach ($forget as $item) {
@@ -150,6 +178,7 @@ class NodesMaintain extends Command
         $result['mode'] = 'apply';
         $result['plan'] = $this->planSummary($plan);
         $result['cache_keys_forgotten'] = count($cleared);
+        if ($this->option('sql-audit')) $result['sql_audit'] = $this->sqlAudit;
         $this->line(json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
         return 0;
     }
@@ -250,7 +279,7 @@ class NodesMaintain extends Command
                 $types = array_values((array) ($meta['types'] ?? []));
                 $query = DB::table($table)->whereIn($desc['column'], $ids ?: [-1]);
                 if ($desc['typed'] && $types) {
-                    $query->whereIn('server_type', $types);
+                    $query->whereIn($desc['type_column'], $types);
                 }
                 $query->delete();
                 $this->insertRows($table, $this->rowsForInsert((array) ($meta['rows'] ?? [])));
@@ -263,271 +292,10 @@ class NodesMaintain extends Command
                 }
             }
         });
+        $this->resetNodeSequences();
         $this->clearCacheForAnyIds(isset($forget['vmess_or_vless']) ? $forget['vmess_or_vless'] : []);
         $this->line(json_encode(['mode' => 'restore', 'restored_at' => time()], JSON_UNESCAPED_UNICODE));
         return 0;
-    }
-
-    public static function normalizePlanPayload($data, array $columnsByType)
-    {
-        if (!is_array($data)) {
-            throw new \RuntimeException('plan 必须是 JSON 对象或数组');
-        }
-        if (array_key_exists('nodes', $data)) {
-            $extra = array_diff(array_keys($data), ['nodes']);
-            if ($extra) {
-                throw new \RuntimeException('plan 顶层包含未知字段: ' . implode(',', $extra));
-            }
-            $items = $data['nodes'];
-        } else {
-            $items = $data;
-        }
-        if (!is_array($items) || !$items) {
-            throw new \RuntimeException('plan.nodes 必须是非空数组');
-        }
-        $normalized = [];
-        $seenOld = [];
-        $seenNew = [];
-        foreach ($items as $idx => $item) {
-            if (!is_array($item)) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项不是对象');
-            }
-            $extra = array_diff(array_keys($item), self::PLAN_FIELDS);
-            if ($extra) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项含未知字段: ' . implode(',', $extra));
-            }
-            foreach (['type', 'old_id', 'new_id'] as $required) {
-                if (!array_key_exists($required, $item)) {
-                    throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项缺少字段: ' . $required);
-                }
-            }
-            $type = $item['type'];
-            if (!is_string($type) || !isset(self::SERVER_TABLES[$type])) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 type 不在白名单(vmess/vless)');
-            }
-            $oldId = self::normalizeNullablePositive($item['old_id'], 'old_id');
-            $newId = self::normalizeNullablePositive($item['new_id'], 'new_id');
-            $newFrom = array_key_exists('new_from', $item) ? self::normalizeNullablePositive($item['new_from'], 'new_from') : null;
-            $rawOverrides = array_key_exists('overrides', $item) && $item['overrides'] !== null ? $item['overrides'] : [];
-            if (!is_array($rawOverrides)) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 overrides 必须是对象');
-            }
-            $cols = isset($columnsByType[$type]) ? $columnsByType[$type] : [];
-            $overrides = self::normalizeOverrides($rawOverrides, $cols, $type, $idx);
-            if ($newId === null) {
-                if ($oldId === null || $newFrom !== null || $overrides) {
-                    throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项删除动作只能包含 old_id + new_id:null');
-                }
-                $action = 'delete';
-            } elseif ($oldId === null) {
-                if ($newFrom === null || $newFrom === $newId) {
-                    throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项新建动作需要合法 new_from');
-                }
-                $action = 'create';
-            } else {
-                if ($newFrom !== null) {
-                    throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项不能同时设置 old_id 与 new_from');
-                }
-                $action = $oldId === $newId ? 'update' : 'rename';
-            }
-            if ($oldId !== null) {
-                $key = $type . ':' . $oldId;
-                if (isset($seenOld[$key])) {
-                    throw new \RuntimeException('plan 中同一节点 old_id 重复: ' . $key);
-                }
-                $seenOld[$key] = true;
-            }
-            if ($newId !== null) {
-                $key = $type . ':' . $newId;
-                if (isset($seenNew[$key])) {
-                    throw new \RuntimeException('plan 中新 id 重复: ' . $key);
-                }
-                $seenNew[$key] = true;
-            }
-            $normalized[] = [
-                'type' => $type,
-                'old_id' => $oldId,
-                'new_id' => $newId,
-                'new_from' => $newFrom,
-                'overrides' => $overrides,
-                'action' => $action,
-            ];
-        }
-        return $normalized;
-    }
-
-    private static function normalizeOverrides(array $raw, array $cols, $type, $idx)
-    {
-        $result = [];
-        $hasTls = false;
-        $hasNetwork = false;
-        foreach ($raw as $key => $value) {
-            if (!in_array($key, self::OVERRIDE_FIELDS, true)) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 overrides 含非白名单字段: ' . $key);
-            }
-            if ($key === 'tlsSettings' || $key === 'tls_settings') {
-                if ($hasTls) {
-                    throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项重复设置 tls settings');
-                }
-                $hasTls = true;
-                $target = self::pickSettingsColumn($cols, $type, 'tlsSettings', 'tls_settings');
-                $result[$target] = self::normalizeTlsSettings($value, $idx);
-                continue;
-            }
-            if ($key === 'networkSettings' || $key === 'network_settings') {
-                if ($hasNetwork) {
-                    throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项重复设置 network settings');
-                }
-                $hasNetwork = true;
-                $target = self::pickSettingsColumn($cols, $type, 'networkSettings', 'network_settings');
-                $result[$target] = self::normalizeNetworkSettings($value, $idx);
-                continue;
-            }
-            if (!in_array($key, $cols, true)) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项字段不在 ' . $type . ' 表结构: ' . $key);
-            }
-            $result[$key] = self::normalizeScalarField($key, $value, $idx);
-        }
-        return $result;
-    }
-
-    private static function pickSettingsColumn(array $cols, $type, $camel, $snake)
-    {
-        if (in_array($camel, $cols, true)) return $camel;
-        if (in_array($snake, $cols, true)) return $snake;
-        throw new \RuntimeException($type . ' 表缺少 settings 列: ' . $camel . '/' . $snake);
-    }
-
-    private static function normalizeTlsSettings($value, $idx)
-    {
-        if (!is_array($value)) {
-            throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 tls settings 必须是对象');
-        }
-        foreach ($value as $key => $v) {
-            if (!in_array($key, self::TLS_FIELDS, true)) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 tls settings 含非白名单字段: ' . $key);
-            }
-            if (is_array($v)) {
-                foreach ($v as $vv) {
-                    if (!is_scalar($vv) && $vv !== null) {
-                        throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 tls settings 嵌套值非法: ' . $key);
-                    }
-                }
-            } elseif (!is_scalar($v) && $v !== null) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 tls settings 值非法: ' . $key);
-            }
-        }
-        return $value;
-    }
-
-    private static function normalizeNetworkSettings($value, $idx)
-    {
-        if (!is_array($value)) {
-            throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 network settings 必须是对象');
-        }
-        foreach ($value as $key => $v) {
-            if (!in_array($key, self::NETWORK_FIELDS, true)) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 network settings 含非白名单字段: ' . $key);
-            }
-            if ($key === 'headers') {
-                if (!is_array($v)) {
-                    throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 network headers 必须是对象');
-                }
-                foreach ($v as $hk => $hv) {
-                    if (!is_string($hk) || !preg_match('/^[A-Za-z0-9-]+$/', $hk) || (!is_scalar($hv) && $hv !== null)) {
-                        throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 network headers 非法');
-                    }
-                }
-            } elseif (is_array($v)) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 network settings 嵌套字段非法: ' . $key);
-            } elseif (!is_scalar($v) && $v !== null) {
-                throw new \RuntimeException('plan 第 ' . ($idx + 1) . ' 项 network settings 值非法: ' . $key);
-            }
-        }
-        return $value;
-    }
-
-    private static function normalizeScalarField($key, $value, $idx)
-    {
-        $prefix = 'plan 第 ' . ($idx + 1) . ' 项 overrides.' . $key . ' ';
-        if ($key === 'name') {
-            if (!is_string($value) || trim($value) === '' || strlen($value) > 255) {
-                throw new \RuntimeException($prefix . '必须是非空字符串');
-            }
-            return $value;
-        }
-        if ($key === 'host') {
-            if (!is_string($value) || trim($value) === '' || strlen($value) > 255) {
-                throw new \RuntimeException($prefix . '必须是非空字符串');
-            }
-            if (strpos($value, '=') === 0 && !preg_match('/^=\d+$/', $value)) {
-                throw new \RuntimeException($prefix . '等号引用格式非法');
-            }
-            return $value;
-        }
-        if ($key === 'port' || $key === 'server_port') {
-            if (!is_int($value) && !(is_string($value) && ctype_digit($value))) {
-                throw new \RuntimeException($prefix . '必须是端口整数');
-            }
-            $port = (int) $value;
-            if ($port < 1 || $port > 65535) {
-                throw new \RuntimeException($prefix . '端口超出范围');
-            }
-            return (string) $port;
-        }
-        if ($key === 'parent_id') {
-            if ($value === null) return null;
-            return self::normalizeNullablePositive($value, 'overrides.parent_id');
-        }
-        if ($key === 'group_id') {
-            if (!is_array($value) || !$value) {
-                throw new \RuntimeException($prefix . '必须是非空分组数组');
-            }
-            $ids = [];
-            foreach ($value as $gid) {
-                $gid = self::normalizeNullablePositive($gid, 'overrides.group_id');
-                if ($gid === null) {
-                    throw new \RuntimeException($prefix . '分组 id 非法');
-                }
-                $ids[$gid] = true;
-            }
-            return array_keys($ids);
-        }
-        if ($key === 'tls' || $key === 'show') {
-            if ($value === 0 || $value === 1) return $value;
-            if (($value === '0' || $value === '1') && is_string($value)) return (int) $value;
-            throw new \RuntimeException($prefix . '只能是 0 或 1');
-        }
-        if ($key === 'sort') {
-            if ($value === null) return null;
-            if (!is_int($value)) {
-                throw new \RuntimeException($prefix . '必须是整数或 null');
-            }
-            return $value;
-        }
-        if ($key === 'network') {
-            if (!is_string($value) || !preg_match('/^[A-Za-z0-9_-]{1,32}$/', $value)) {
-                throw new \RuntimeException($prefix . '网络类型非法');
-            }
-            return $value;
-        }
-        throw new \RuntimeException($prefix . '不支持');
-    }
-
-    private static function normalizeNullablePositive($value, $label)
-    {
-        if ($value === null) return null;
-        if (is_int($value)) {
-            $id = $value;
-        } elseif (is_string($value) && ctype_digit($value)) {
-            $id = (int) $value;
-        } else {
-            throw new \RuntimeException($label . ' 必须是正整数或 null');
-        }
-        if ($id <= 0) {
-            throw new \RuntimeException($label . ' 必须是正整数');
-        }
-        return $id;
     }
 
     private function serverColumns()
@@ -580,6 +348,7 @@ class NodesMaintain extends Command
             if ($item['old_id'] !== null) $ids[$item['old_id']] = true;
             if ($item['new_id'] !== null) $ids[$item['new_id']] = true;
             if ($item['new_from'] !== null) $ids[$item['new_from']] = true;
+            if ($item['new_id'] === null) $ids[$this->retiredReferenceId($item['old_id'])] = true;
         }
         $out = array_keys($ids);
         sort($out);
@@ -925,11 +694,14 @@ class NodesMaintain extends Command
             $cols = Schema::getColumnListing($table);
             $refCols = array_values(array_intersect(['server_id', 'node_id'], $cols));
             foreach ($refCols as $col) {
-                $typed = in_array('server_type', $cols, true);
+                $typeColumn = in_array('server_type', $cols, true) ? 'server_type'
+                    : (in_array('node_type', $cols, true) ? 'node_type'
+                        : ($table === 'v2_server_log' && in_array('method', $cols, true) ? 'method' : null));
                 $out[] = [
                     'table' => $table,
                     'column' => $col,
-                    'typed' => $typed,
+                    'typed' => $typeColumn !== null,
+                    'type_column' => $typeColumn,
                     'columns' => $cols,
                 ];
             }
@@ -986,7 +758,7 @@ class NodesMaintain extends Command
         foreach ($this->referenceTables() as $desc) {
             $result['reference_columns'][] = [
                 'table' => $desc['table'],
-                'columns' => array_values(array_intersect(['server_id', 'node_id', 'server_type', 'user_id'], $desc['columns'])),
+                'columns' => array_values(array_intersect(['server_id', 'node_id', 'server_type', 'node_type', 'method', 'user_id'], $desc['columns'])),
                 'typed' => $desc['typed'],
                 'row_count' => DB::table($desc['table'])->count(),
             ];
@@ -999,7 +771,7 @@ class NodesMaintain extends Command
         if (!$ids) return [];
         $query = DB::table($desc['table'])->whereIn($desc['column'], $ids);
         if ($desc['typed'] && $types) {
-            $query->whereIn('server_type', $types);
+            $query->whereIn($desc['type_column'], $types);
         }
         if ($lock) {
             $query->lockForUpdate();
@@ -1015,8 +787,21 @@ class NodesMaintain extends Command
     {
         $allAliases = array_merge(self::TYPE_ALIASES['vmess'], self::TYPE_ALIASES['vless']);
         $rows = $this->loadReferenceScopeRows($desc, $unionIds, $allAliases, $lock);
+        return $this->transformReferenceRows($desc, $planMap, $unionIds, $rows);
+    }
+
+    private function retiredReferenceId($id)
+    {
+        if ($id < 1 || $id > 1147483647) throw new \RuntimeException('退役节点 ID 超出归档范围');
+        return 1000000000 + $id;
+    }
+
+    private function transformReferenceRows(array $desc, array $planMap, array $unionIds, array $rows)
+    {
+        $allAliases = array_merge(self::TYPE_ALIASES['vmess'], self::TYPE_ALIASES['vless']);
         $transformed = [];
         $deleted = 0;
+        $archived = 0;
         $changed = 0;
         $kept = 0;
         if ($desc['typed']) {
@@ -1033,7 +818,7 @@ class NodesMaintain extends Command
                 }
             }
             foreach ($rows as $row) {
-                $rowType = $row['server_type'] ?? '';
+                $rowType = $row[$desc['type_column']] ?? '';
                 if (!isset($outcomeMap[$rowType])) {
                     // 非本计划协议类型，不在本次重映射范围。
                     continue;
@@ -1043,8 +828,8 @@ class NodesMaintain extends Command
                 if (array_key_exists($old, $map)) {
                     $new = $map[$old];
                     if ($new === null) {
-                        $deleted++;
-                        continue;
+                        $new = $this->retiredReferenceId($old);
+                        $archived++;
                     }
                     if ($new !== $old) {
                         $row[$desc['column']] = $new;
@@ -1100,8 +885,8 @@ class NodesMaintain extends Command
                     throw new \RuntimeException('引用表 ' . $desc['table'] . ' 无 server_type，无法判定协议映射: ' . $desc['column'] . '=' . $old);
                 }
                 if ($mapped === null) {
-                    $deleted++;
-                    continue;
+                    $mapped = $this->retiredReferenceId($old);
+                    $archived++;
                 }
                 if ($mapped !== $old) {
                     $row[$desc['column']] = $mapped;
@@ -1125,6 +910,7 @@ class NodesMaintain extends Command
                 'matched' => count($rows),
                 'changed' => $changed,
                 'deleted' => $deleted,
+                'archived' => $archived,
                 'kept' => $kept,
             ],
         ];
@@ -1138,7 +924,7 @@ class NodesMaintain extends Command
         if (!$scopeIds) return;
         $query = DB::table($table)->whereIn($column, $scopeIds);
         if ($desc['typed'] && !empty($transformed['scope_types'])) {
-            $query->whereIn('server_type', $transformed['scope_types']);
+            $query->whereIn($desc['type_column'], $transformed['scope_types']);
         }
         $query->delete();
         $this->insertRows($table, $this->rowsForInsert($transformed['rows']));

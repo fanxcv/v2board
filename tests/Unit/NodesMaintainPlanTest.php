@@ -7,6 +7,41 @@ use PHPUnit\Framework\TestCase;
 
 class NodesMaintainPlanTest extends TestCase
 {
+    public function testRetiredStatisticsDoNotBecomeAnotherMachinesTraffic()
+    {
+        $command = new NodesMaintain();
+        $method = new \ReflectionMethod(NodesMaintain::class, 'transformReferenceRows');
+        $method->setAccessible(true);
+        $result = $method->invoke($command,
+            ['table' => 'v2_server_log', 'column' => 'server_id', 'typed' => true, 'type_column' => 'method'],
+            ['vmess' => [7 => null, 8 => 7], 'vless' => [7 => null, 8 => 7]],
+            [7, 8, 1000000007],
+            [['server_id' => 7, 'method' => 'vmess'], ['server_id' => 8, 'method' => 'vless']]
+        );
+        $this->assertSame([[1000000007, 7], 1, 0], [
+            array_column($result['rows'], 'server_id'),
+            $result['summary']['archived'], $result['summary']['deleted'],
+        ]);
+    }
+
+    public function testDatabaseFailureDoesNotPrintItsBindings()
+    {
+        $command = new NodesMaintain();
+        $method = new \ReflectionMethod(NodesMaintain::class, 'safeErrorMessage');
+        $method->setAccessible(true);
+        $failure = new \Illuminate\Database\QueryException('insert fixture', ['fixture-sensitive'], new \RuntimeException('fixture-sensitive'));
+        $this->assertStringNotContainsString('fixture-sensitive', $method->invoke($command, $failure));
+    }
+
+    public function testPreservesExistingMultiAddressHostsLongerThanOneDomain()
+    {
+        $host = implode(',', array_fill(0, 30, '198.51.100.123'));
+        $plan = NodesMaintain::normalizePlanPayload(['nodes' => [
+            ['type' => 'vmess', 'old_id' => 41, 'new_id' => 11, 'overrides' => ['host' => $host]],
+        ]], $this->columns());
+        $this->assertSame($host, $plan[0]['overrides']['host']);
+    }
+
     private function columns()
     {
         return [

@@ -1,0 +1,1154 @@
+{
+  "nodes": [
+    {
+      "type": "vless",
+      "old_id": 1,
+      "new_id": 1,
+      "overrides": {
+        "name": "JP - VL",
+        "host": "v.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 1,
+        "tls_settings": {
+          "server_name": "v.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "v.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 2,
+      "new_id": 2,
+      "overrides": {
+        "name": "JP1 - VL",
+        "host": "vx1.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 2,
+        "tls_settings": {
+          "server_name": "vx1.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "vx1.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 3,
+      "new_id": 3,
+      "overrides": {
+        "name": "JP2 - VL",
+        "host": "vx2.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 3,
+        "tls_settings": {
+          "server_name": "vx2.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "vx2.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 4,
+      "new_id": 4,
+      "overrides": {
+        "name": "SG - VL",
+        "host": "sp.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 4,
+        "tls_settings": {
+          "server_name": "sp.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "sp.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 5,
+      "new_id": 5,
+      "overrides": {
+        "name": "KR1 - VL",
+        "host": "so.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 5,
+        "tls_settings": {
+          "server_name": "so.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "so.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 6,
+      "new_id": 6,
+      "overrides": {
+        "name": "KR2 - VL",
+        "host": "sox.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 6,
+        "tls_settings": {
+          "server_name": "sox.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "sox.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 8,
+      "new_id": 7,
+      "overrides": {
+        "name": "HK - VL",
+        "host": "spn3.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 7,
+        "tls_settings": {
+          "server_name": "spn3.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "spn3.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 104,
+      "new_id": 8,
+      "overrides": {
+        "name": "TY - VL",
+        "host": "ty-arm.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 8,
+        "tls_settings": {
+          "server_name": "ty-arm.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "ty-arm.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 105,
+      "new_id": 9,
+      "overrides": {
+        "name": "TY1 - VL",
+        "host": "ty-x1.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 9,
+        "tls_settings": {
+          "server_name": "ty-x1.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "ty-x1.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 106,
+      "new_id": 10,
+      "overrides": {
+        "name": "TY2 - VL",
+        "host": "ty-x2.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 10,
+        "tls_settings": {
+          "server_name": "ty-x2.fan-x.fun",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "ty-x2.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 21,
+      "new_id": 11,
+      "overrides": {
+        "name": "JP - VL - CF",
+        "host": "www.foxnio.com,singapore.com,www.gov.se,ip.sb",
+        "port": 443,
+        "parent_id": 1,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 11,
+        "tls_settings": {
+          "server_name": "jp.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "jp.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 22,
+      "new_id": 12,
+      "overrides": {
+        "name": "JP1 - VL - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 2,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 12,
+        "tls_settings": {
+          "server_name": "jp1.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "jp1.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 23,
+      "new_id": 13,
+      "overrides": {
+        "name": "JP2 - VL - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 3,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 13,
+        "tls_settings": {
+          "server_name": "jp2.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "jp2.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 24,
+      "new_id": 14,
+      "overrides": {
+        "name": "SG - VL - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 4,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 14,
+        "tls_settings": {
+          "server_name": "sg.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "sg.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 25,
+      "new_id": 15,
+      "overrides": {
+        "name": "KR1 - VL - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 5,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 15,
+        "tls_settings": {
+          "server_name": "kr1.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "kr1.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 26,
+      "new_id": 16,
+      "overrides": {
+        "name": "KR2 - VL - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 6,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 16,
+        "tls_settings": {
+          "server_name": "kr2.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "kr2.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 28,
+      "new_id": 17,
+      "overrides": {
+        "name": "HK - VL - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 7,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 17,
+        "tls_settings": {
+          "server_name": "hk.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "hk.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 98,
+      "new_id": 18,
+      "overrides": {
+        "name": "JP - VL - Proxy",
+        "host": "8.31.160.27,49.238.236.11",
+        "port": 443,
+        "parent_id": 1,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 18,
+        "tls_settings": {
+          "server_name": "jp.v.fan-x.eu.org",
+          "allow_insecure": 0
+        },
+        "network_settings": {
+          "path": "/vws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "jp.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "old_id": 7,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 9,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 27,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 29,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 99,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 100,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 101,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 102,
+      "new_id": null
+    },
+    {
+      "type": "vless",
+      "old_id": 103,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 1,
+      "new_id": 1,
+      "overrides": {
+        "name": "JP - VM",
+        "host": "v.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 1,
+        "tlsSettings": {
+          "serverName": "v.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "v.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 2,
+      "new_id": 2,
+      "overrides": {
+        "name": "JP1 - VM",
+        "host": "vx1.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 2,
+        "tlsSettings": {
+          "serverName": "vx1.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "vx1.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 3,
+      "new_id": 3,
+      "overrides": {
+        "name": "JP2 - VM",
+        "host": "vx2.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 3,
+        "tlsSettings": {
+          "serverName": "vx2.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "vx2.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 4,
+      "new_id": 4,
+      "overrides": {
+        "name": "SG - VM",
+        "host": "sp.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 4,
+        "tlsSettings": {
+          "serverName": "sp.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "sp.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 5,
+      "new_id": 5,
+      "overrides": {
+        "name": "KR1 - VM",
+        "host": "so.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 5,
+        "tlsSettings": {
+          "serverName": "so.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "so.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 6,
+      "new_id": 6,
+      "overrides": {
+        "name": "KR2 - VM",
+        "host": "sox.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 6,
+        "tlsSettings": {
+          "serverName": "sox.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "sox.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 8,
+      "new_id": 7,
+      "overrides": {
+        "name": "HK - VM",
+        "host": "spn3.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 7,
+        "tlsSettings": {
+          "serverName": "spn3.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "spn3.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 100,
+      "new_id": 8,
+      "overrides": {
+        "name": "TY - VM",
+        "host": "ty-arm.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 8,
+        "tlsSettings": {
+          "serverName": "ty-arm.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "ty-arm.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 101,
+      "new_id": 9,
+      "overrides": {
+        "name": "TY1 - VM",
+        "host": "ty-x1.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 9,
+        "tlsSettings": {
+          "serverName": "ty-x1.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "ty-x1.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 102,
+      "new_id": 10,
+      "overrides": {
+        "name": "TY2 - VM",
+        "host": "ty-x2.fan-x.fun",
+        "port": 443,
+        "parent_id": null,
+        "group_id": [
+          1
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 10,
+        "tlsSettings": {
+          "serverName": "ty-x2.fan-x.fun",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "ty-x2.fan-x.fun"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 41,
+      "new_id": 11,
+      "overrides": {
+        "name": "JP - VM - CF",
+        "host": "8.31.160.26,45.131.4.1,104.16.11.1,129.6.29.0,165.215.250.0,217.163.76.0,199.107.164.0,64.26.213.0,148.106.149.0,74.119.99.0,170.153.144.0,199.34.228.0,199.34.229.0,212.183.88.0,74.80.226.0,209.94.90.0,195.137.226.0,194.76.18.0,74.122.168.0,192.206.179.0,2.58.104.0,2.58.107.0",
+        "port": 443,
+        "parent_id": 1,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 11,
+        "tlsSettings": {
+          "serverName": "jp.v.fan-x.eu.org",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "jp.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 42,
+      "new_id": 12,
+      "overrides": {
+        "name": "JP1 - VM - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 2,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 12,
+        "tlsSettings": {
+          "serverName": "jp1.v.fan-x.eu.org",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "jp1.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 43,
+      "new_id": 13,
+      "overrides": {
+        "name": "JP2 - VM - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 3,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 13,
+        "tlsSettings": {
+          "serverName": "jp2.v.fan-x.eu.org",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "jp2.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 44,
+      "new_id": 14,
+      "overrides": {
+        "name": "SG - VM - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 4,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 14,
+        "tlsSettings": {
+          "serverName": "sg.v.fan-x.eu.org",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "sg.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 45,
+      "new_id": 15,
+      "overrides": {
+        "name": "KR1 - VM - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 5,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 15,
+        "tlsSettings": {
+          "serverName": "kr1.v.fan-x.eu.org",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "kr1.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 46,
+      "new_id": 16,
+      "overrides": {
+        "name": "KR2 - VM - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 6,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 16,
+        "tlsSettings": {
+          "serverName": "kr2.v.fan-x.eu.org",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "kr2.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 48,
+      "new_id": 17,
+      "overrides": {
+        "name": "HK - VM - CF",
+        "host": "=11",
+        "port": 443,
+        "parent_id": 7,
+        "group_id": [
+          1,
+          2,
+          3
+        ],
+        "tls": 1,
+        "network": "ws",
+        "show": 1,
+        "sort": 17,
+        "tlsSettings": {
+          "serverName": "hk.v.fan-x.eu.org",
+          "allowInsecure": 0
+        },
+        "networkSettings": {
+          "path": "/xws?ed=2560",
+          "max-early-data": "2560",
+          "early-data-header-name": "Sec-WebSocket-Protocol",
+          "headers": {
+            "Host": "hk.v.fan-x.eu.org"
+          }
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "old_id": 7,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 9,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 47,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 49,
+      "new_id": null
+    },
+    {
+      "type": "vmess",
+      "old_id": 99,
+      "new_id": null
+    }
+  ]
+}
