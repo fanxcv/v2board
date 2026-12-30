@@ -252,6 +252,15 @@ class ServerService
         }, $servers);
     }
 
+    public function getAvailableUsersForServer($server)
+    {
+        $groupIds = $server->group_id ?? [];
+        foreach ($server->newQuery()->where('parent_id', $server->id)->get(['group_id']) as $child) {
+            $groupIds = array_merge($groupIds, $child->group_id ?? []);
+        }
+        return $this->getAvailableUsers(array_values(array_unique(array_map('intval', $groupIds))));
+    }
+
     public function getAvailableUsers($groupId)
     {
         return User::whereIn('group_id', $groupId)

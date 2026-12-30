@@ -94,60 +94,70 @@ class ClientController extends Controller
         }
     }
 
-    private function extractServers($servers) {
+    private function extractServers($servers)
+    {
         $map = $this->createHostMap($servers);
-
-        return array_merge([], ...array_map(function ($server) use ($map) {
-            $hosts = explode(',', $this->findHostMap($map, $server['host']));
-
-            // 为空的情况直接丢弃
-            if (empty($hosts)) {
-                return [];
+        $expanded = [];
+        foreach ($servers as $server) {
+            try {
+                $resolved = $this->findHostMap($map[$server['type']] ?? [], $server['host']);
+            } catch (\UnexpectedValueException $exception) {
+                \Log::warning('跳过无效节点地址引用', [
+                    'type' => $server['type'], 'id' => $server['id'],
+                    'reason' => $exception->getMessage(),
+                ]);
+                continue;
             }
-
-            // 是否需要在名称后面添加索引
-            $skipMarkIndex = count($hosts) < 2;
-
-            return array_map(function ($host, $idx) use ($server, $skipMarkIndex) {
-                $copy = unserialize(serialize($server));
-                $host_arr = explode(':', $host);
-                if (count($host_arr) == 1) {
-                    $copy['host'] = $host_arr[0];
-                } elseif (count($host_arr) == 2) {
-                    $copy['host'] = $host_arr[0];
-                    $copy['port'] = intval($host_arr[1]);
+            $hosts = array_values(array_filter(array_map('trim', explode(',', $resolved)), 'strlen'));
+            foreach ($hosts as $host) {
+                $copy = $server;
+                if (preg_match('/^\\[([^\\]]+)\\](?::([0-9]+))?$/', $host, $parts)) {
+                    $copy['host'] = $parts[1];
+                    if (isset($parts[2])) $copy['port'] = (int) $parts[2];
+                } elseif (substr_count($host, ':') === 1 && preg_match('/^([^:]+):([0-9]+)$/', $host, $parts)) {
+                    $copy['host'] = $parts[1];
+                    $copy['port'] = (int) $parts[2];
                 } else {
                     $copy['host'] = $host;
                 }
-                if (!$skipMarkIndex) {
-                    // $copy['name'] = join(' - ', [$copy['name'], $idx + 1]);
-                    $copy['name'] = join(' - ', [$copy['name'], $host]);
+                if (count($hosts) > 1) $copy['name'] .= ' - ' . $host;
+                $expanded[] = $copy;
+                if (config('app.subscribe_ws_http', false)
+                    && ($copy['network'] ?? '') === 'ws'
+                    && (int) ($copy['tls'] ?? 0) === 1
+                    && (int) $copy['port'] === 443) {
+                    $http = $copy;
+                    $http['name'] .= ' - HTTP';
+                    $http['port'] = 80;
+                    $http['tls'] = 0;
+                    $http['flow'] = '';
+                    $expanded[] = $http;
                 }
-                return $copy;
-            }, $hosts, array_keys($hosts));
-        }, $servers));
+            }
+        }
+        return $expanded;
     }
 
     private function createHostMap($servers)
     {
-        return array_combine(
-            array_map(function ($item) {
-                return $item['id'];
-            }, $servers),
-            array_map(function ($item) {
-                return $item['host'];
-            }, $servers)
-        );
+        $map = [];
+        foreach ($servers as $server) {
+            $map[$server['type']][$server['id']] = $server['host'];
+        }
+        return $map;
     }
 
-    private function findHostMap($map, $pattern) {
-        if (str_starts_with($pattern, '=')) {
+    private function findHostMap($map, $pattern)
+    {
+        $visited = [];
+        $pattern = trim($pattern);
+        while (isset($pattern[0]) && $pattern[0] === '=') {
             $key = substr($pattern, 1);
-            if (isset($map[$key])) {
-                return $this->findHostMap($map, $map[$key]);
-            } else {
-                return '';
+            if (!ctype_digit($key) || !isset($map[$key]) || isset($visited[$key])) {
+                throw new \UnexpectedValueException('地址引用缺失或成环');
             }
+            $visited[$key] = true;
+            $pattern = trim($map[$key]);
         }
         return $pattern;
     }
