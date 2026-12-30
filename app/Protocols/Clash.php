@@ -164,8 +164,8 @@ class Clash
                     $array['ws-opts']['max-early-data'] = intval($wsSettings['max-early-data']);
                 if (isset($wsSettings['early-data-header-name']) && !empty($wsSettings['early-data-header-name']))
                     $array['ws-opts']['early-data-header-name'] = $wsSettings['early-data-header-name'];
-                if (isset($wsSettings['headers']['Host']) && !empty($wsSettings['headers']['Host']))
-                    $array['ws-opts']['headers'] = ['Host' => $wsSettings['headers']['Host']];
+                if (isset($wsSettings['headers']))
+                    $array['ws-opts']['headers'] = $wsSettings['headers'];
                 if (isset($wsSettings['security'])) 
                     $array['cipher'] = $wsSettings['security'];
             }
@@ -229,8 +229,8 @@ class Clash
                     $array['ws-opts']['max-early-data'] = intval($wsSettings['max-early-data']);
                 if (isset($wsSettings['early-data-header-name']) && !empty($wsSettings['early-data-header-name']))
                     $array['ws-opts']['early-data-header-name'] = $wsSettings['early-data-header-name'];
-                if (isset($wsSettings['headers']['Host']) && !empty($wsSettings['headers']['Host']))
-                    $array['ws-opts']['headers'] = ['Host' => $wsSettings['headers']['Host']];
+                if (isset($wsSettings['headers']))
+                    $array['ws-opts']['headers'] = $wsSettings['headers'];
             }
         }
         if ($server['network'] === 'grpc') {
