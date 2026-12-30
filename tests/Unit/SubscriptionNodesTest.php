@@ -38,6 +38,20 @@ class SubscriptionNodesTest extends TestCase
         }, $aliases));
     }
 
+    public function testVlessWebSocketUsesItsHostAsSniOnlyWhenMissing()
+    {
+        $method = new \ReflectionMethod(ClientController::class, 'fillWebSocketServerName');
+        $method->setAccessible(true);
+        $controller = new ClientController();
+        $node = ['type' => 'vless', 'network' => 'ws', 'tls' => 1,
+            'network_settings' => ['headers' => ['Host' => 'edge.example.test']]];
+        $explicit = $node + ['tls_settings' => ['server_name' => 'custom.example.test']];
+        $this->assertSame(['edge.example.test', 'custom.example.test'], [
+            $method->invoke($controller, $node)['tls_settings']['server_name'],
+            $method->invoke($controller, $explicit)['tls_settings']['server_name'],
+        ]);
+    }
+
     public function testBackendIncludesVisibleChildGroupsWithoutChangingSubscriptionGroups()
     {
         $server = new class {

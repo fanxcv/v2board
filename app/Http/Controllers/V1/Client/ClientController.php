@@ -108,6 +108,7 @@ class ClientController extends Controller
                 ]);
                 continue;
             }
+            $server = $this->fillWebSocketServerName($server);
             $hosts = array_values(array_filter(array_map('trim', explode(',', $resolved)), 'strlen'));
             foreach ($hosts as $host) {
                 $copy = $server;
@@ -136,6 +137,30 @@ class ClientController extends Controller
             }
         }
         return $expanded;
+    }
+
+    private function fillWebSocketServerName(array $server)
+    {
+        if (($server['network'] ?? '') !== 'ws' || (int) ($server['tls'] ?? 0) !== 1) {
+            return $server;
+        }
+        $type = $server['type'] ?? '';
+        if (!in_array($type, ['vmess', 'vless'], true)) return $server;
+
+        $vmess = $type === 'vmess';
+        $tlsKey = $vmess ? 'tlsSettings' : 'tls_settings';
+        $netKey = $vmess ? 'networkSettings' : 'network_settings';
+        $nameKey = $vmess ? 'serverName' : 'server_name';
+        $tls = $server[$tlsKey] ?? [];
+        if (!empty($tls[$nameKey])) return $server;
+
+        $otherNameKey = $vmess ? 'server_name' : 'serverName';
+        $host = $tls[$otherNameKey] ?? $server[$netKey]['headers']['Host'] ?? $server[$netKey]['headers']['host'] ?? null;
+        if (!is_string($host) || !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) || filter_var($host, FILTER_VALIDATE_IP)) {
+            return $server;
+        }
+        $server[$tlsKey][$nameKey] = $host;
+        return $server;
     }
 
     private function createHostMap($servers)
