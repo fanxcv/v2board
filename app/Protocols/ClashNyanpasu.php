@@ -218,6 +218,7 @@ class ClashNyanpasu
             if ($grpcSettings) {
                 $array['grpc-opts'] = [];
                 if (isset($grpcSettings['serviceName'])) $array['grpc-opts']['grpc-service-name'] = $grpcSettings['serviceName'];
+                $array['grpc-opts']['grpc-user-agent'] = !empty($grpcSettings['grpcUserAgent']) ? $grpcSettings['grpcUserAgent'] : ClashMeta::DEFAULT_GRPC_USER_AGENT;
             }
         }
 
@@ -302,6 +303,7 @@ class ClashNyanpasu
                 $grpcSettings = $server['network_settings'];
                 $array['grpc-opts'] = [];
                 if (isset($grpcSettings['serviceName'])) $array['grpc-opts']['grpc-service-name'] = $grpcSettings['serviceName'];
+                $array['grpc-opts']['grpc-user-agent'] = !empty($grpcSettings['grpcUserAgent']) ? $grpcSettings['grpcUserAgent'] : ClashMeta::DEFAULT_GRPC_USER_AGENT;
             }
         }
         if ($server['network'] === 'xhttp') {
@@ -348,8 +350,11 @@ class ClashNyanpasu
         if(isset($server['network']) && in_array($server['network'], ["grpc", "ws"])){
             $array['network'] = $server['network'];
             // grpc配置
-            if($server['network'] === "grpc" && isset($server['network_settings']['serviceName'])) {
-                $array['grpc-opts']['grpc-service-name'] = $server['network_settings']['serviceName'];
+            if($server['network'] === "grpc") {
+                if (isset($server['network_settings']['serviceName'])) {
+                    $array['grpc-opts']['grpc-service-name'] = $server['network_settings']['serviceName'];
+                }
+                $array['grpc-opts']['grpc-user-agent'] = !empty($server['network_settings']['grpcUserAgent']) ? $server['network_settings']['grpcUserAgent'] : ClashMeta::DEFAULT_GRPC_USER_AGENT;
             }
             // ws配置
             if($server['network'] === "ws") {
